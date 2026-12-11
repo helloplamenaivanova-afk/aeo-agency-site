@@ -1,10 +1,8 @@
-// The working brand name is not final. Change it here and it updates
-// everywhere: metadata, header, footer, OG image, favicon, form consent text.
-export const BRAND_NAME = "Shortlist YYC";
+// Change the brand name here and it updates everywhere:
+// metadata, header, footer, OG image, favicon, form consent text.
+export const BRAND_NAME = "Shortlist";
 
-export const TAGLINE = "Honest answer engine optimization for Calgary businesses.";
-
-export const DESCRIPTION = `${BRAND_NAME} helps Calgary and Canadian businesses get found and recommended when customers ask AI assistants like ChatGPT, Perplexity, Gemini and Google AI Overviews. Evidence-based work, no tricks.`;
+export const TAGLINE = "Honest answer engine optimization for businesses that want to be recommended by AI.";
 
 // Appears in the CASL sender-identification line under the form, so it must be a monitored inbox.
 export const CONTACT_EMAIL = "helloplamenaivanova@gmail.com";
@@ -18,6 +16,8 @@ export const LOCATION = {
 } as const;
 
 export const LOCATION_LABEL = `${LOCATION.city}, ${LOCATION.region}`;
+
+export const DESCRIPTION = `${BRAND_NAME} helps businesses get found and recommended when customers ask AI assistants like ChatGPT, Perplexity, Gemini and Google AI Overviews. Evidence-based work, no tricks. Based in ${LOCATION_LABEL}.`;
 
 // Used for canonical URLs, the sitemap and absolute OG image URLs.
 // On Vercel, the production domain is picked up automatically if this is unset.

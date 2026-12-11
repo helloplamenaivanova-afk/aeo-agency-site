@@ -46,7 +46,7 @@ export default function Home() {
           intro={
             <>
               <p>
-                Finding a local business used to mean typing a few words into Google and scanning a page of links. More
+                Finding a business used to mean typing a few words into Google and scanning a page of links. More
                 and more, people skip that step. They ask an assistant a full question, the way they’d ask a friend, and
                 get back a short written answer.
               </p>
@@ -88,7 +88,7 @@ function Hero() {
             className="rise mt-8 max-w-[38rem] text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed"
             style={{ animationDelay: "120ms" }}
           >
-            {BRAND_NAME} helps Calgary and Canadian businesses show up, and get recommended, when people ask{" "}
+            {BRAND_NAME} helps businesses show up, and get recommended, when people ask{" "}
             {assistantList}. We do it the honest way: by improving the evidence those tools rely on.
           </p>
           <div
@@ -212,7 +212,7 @@ function Offer() {
       title="Start with a free AI Visibility Audit."
       intro={
         <p>
-          We’re taking on a small group of founding clients in Calgary and across Canada. For them, the audit is free.
+          We’re taking on a small group of founding clients. For them, the audit is free.
           It shows you how the assistants see your business today, and what’s worth fixing first.
         </p>
       }
@@ -370,10 +370,6 @@ function StructuredData() {
           addressRegion: LOCATION.regionCode,
           addressCountry: LOCATION.countryCode,
         },
-        areaServed: [
-          { "@type": "City", name: LOCATION.city },
-          { "@type": "Country", name: LOCATION.country },
-        ],
         knowsAbout: ["Answer engine optimization", "Local search", "Google Business Profile"],
       },
       {

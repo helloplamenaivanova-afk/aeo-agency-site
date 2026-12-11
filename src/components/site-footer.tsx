@@ -15,7 +15,7 @@ export function SiteFooter() {
             <p className="mt-3 max-w-[36ch] text-paper-on-ink">{TAGLINE}</p>
           </div>
           <div className="space-y-1.5 text-sm text-paper-on-ink sm:text-right">
-            <p>{LOCATION_LABEL}</p>
+            <p>Based in {LOCATION_LABEL}</p>
             <p>
               <a className="link-underline text-paper" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}

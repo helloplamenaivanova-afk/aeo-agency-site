@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Schibsted_Grotesk } from "next/font/google";
-import { BRAND_NAME, DESCRIPTION, LOCATION_LABEL, SITE_URL, TAGLINE } from "@/config/site";
+import { BRAND_NAME, DESCRIPTION, SITE_URL, TAGLINE } from "@/config/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -34,12 +34,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: BRAND_NAME,
     title,
-    description: `${TAGLINE} ${LOCATION_LABEL}.`,
+    description: TAGLINE,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: `${TAGLINE} ${LOCATION_LABEL}.`,
+    description: TAGLINE,
   },
 };
 

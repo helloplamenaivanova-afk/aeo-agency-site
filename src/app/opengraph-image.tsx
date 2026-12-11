@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { AUDIT_OFFER, BRAND_NAME, LOCATION_LABEL, TAGLINE } from "@/config/site";
+import { AUDIT_OFFER, BRAND_NAME, TAGLINE } from "@/config/site";
 import { ogColours, ogFonts } from "@/lib/og-fonts";
 
 export const alt = `${BRAND_NAME}: ${TAGLINE}`;
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
               paddingBottom: 6,
             }}
           >
-            {LOCATION_LABEL}
+            Answer engine optimization
           </div>
         </div>
 
@@ -78,7 +78,7 @@ export default function OpengraphImage() {
             fontSize: 24,
           }}
         >
-          <div style={{ color: ogColours.inkFaint }}>Honest answer engine optimization</div>
+          <div style={{ color: ogColours.inkFaint }}>Evidence-based. No tricks.</div>
           <div style={{ display: "flex" }}>
             Free {AUDIT_OFFER.name} for founding clients&nbsp;
             <span style={{ color: ogColours.accent }}>→</span>

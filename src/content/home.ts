@@ -2,9 +2,9 @@ import { ASSISTANTS, AUDIT_OFFER, BRAND_NAME } from "@/config/site";
 
 export const exampleQuestions = [
   "Who’s a reliable furnace repair company in northwest Calgary?",
+  "What’s the best bookkeeping service for a small online shop?",
   "Recommend a family dentist near Kensington who’s good with kids.",
-  "Which accountant in Calgary is good with small businesses?",
-  "Is there a roofer in Airdrie with honest reviews?",
+  "Which physio clinics near me have the best reviews?",
 ];
 
 export const comparison = {
@@ -84,7 +84,7 @@ export const steps = [
 export const faqs = [
   {
     question: "What is answer engine optimization (AEO)?",
-    answer: `It’s the work of making your business easy for AI assistants to find, understand and recommend. When someone asks ChatGPT or Google’s AI Overviews for “a good dentist in Bridgeland”, the assistant pulls together an answer from what it can find and trust about local businesses. AEO is about making sure what it finds about you is accurate, consistent and convincing.`,
+    answer: `It’s the work of making your business easy for AI assistants to find, understand and recommend. When someone asks ChatGPT or Google’s AI Overviews for “a good dentist near me”, the assistant pulls together an answer from what it can find and trust about the businesses that might fit. AEO is about making sure what it finds about you is accurate, consistent and convincing.`,
   },
   {
     question: "How is it different from SEO?",

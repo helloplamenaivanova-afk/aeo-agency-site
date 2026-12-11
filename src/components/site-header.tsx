@@ -1,4 +1,4 @@
-import { BRAND_NAME, LOCATION_LABEL } from "@/config/site";
+import { BRAND_NAME } from "@/config/site";
 
 const navItems = [
   { href: "#shift", label: "The shift" },
@@ -37,7 +37,7 @@ export function SiteHeader() {
       </div>
       <div className="eyebrow hidden justify-between border-b border-rule py-2.5 text-[0.6875rem] text-ink-faint sm:flex">
         <span>Answer engine optimization</span>
-        <span>{LOCATION_LABEL}</span>
+        <span>Evidence over tricks</span>
         <span>Now taking founding clients</span>
       </div>
     </header>

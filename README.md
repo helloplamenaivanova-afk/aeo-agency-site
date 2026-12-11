@@ -1,6 +1,6 @@
-# Shortlist YYC: landing page (v1)
+# Shortlist: landing page (v1)
 
-A one-page marketing site for an honest AEO (answer engine optimization) agency in Calgary, Alberta. It explains the offer (a free AI Visibility Audit for founding clients) and collects audit requests into Supabase.
+A one-page marketing site for Shortlist, an honest AEO (answer engine optimization) agency based in Calgary, Alberta that works with businesses anywhere. It explains the offer (a free AI Visibility Audit for founding clients) and collects audit requests into Supabase.
 
 - **Framework:** Next.js 16 (App Router, TypeScript, Cache Components), Tailwind CSS v4
 - **Hosting:** Vercel (zero-config)
@@ -27,7 +27,7 @@ The site builds and runs without any env vars. If the Supabase variables are mis
 
 ## Changing the brand name
 
-"Shortlist YYC" is a working name. Everything brand-related lives in **`src/config/site.ts`**:
+The agency name is "Shortlist". Everything brand-related lives in **`src/config/site.ts`**:
 
 | Constant | Used for |
 | --- | --- |
@@ -35,7 +35,7 @@ The site builds and runs without any env vars. If the Supabase variables are mis
 | `TAGLINE` | Footer, OG/Twitter description, OG image alt text |
 | `DESCRIPTION` | Meta description, JSON-LD |
 | `CONTACT_EMAIL` | Contact inbox (`helloplamenaivanova@gmail.com`). Used in the CASL sender line, error messages, footer and JSON-LD, so keep it a monitored address |
-| `LOCATION` | "Calgary, Alberta" everywhere |
+| `LOCATION` | The agency's home base, "Calgary, Alberta". Shown as "Based in Calgary, Alberta" in the footer and offer details, in the CASL sender line, the meta description and the JSON-LD address. The marketing copy itself isn't tied to a location. |
 | `AUDIT_OFFER` | Audit name and regular price (CAD $497) |
 
 Change the value there and redeploy; nothing else needs editing. Page copy lives in `src/content/home.ts` and `src/app/page.tsx`.
