@@ -103,7 +103,7 @@ function Hero() {
             </a>
           </div>
           <p className="rise mt-5 text-sm text-ink-faint" style={{ animationDelay: "200ms" }}>
-            Free for founding clients. Normally {AUDIT_OFFER.regularPrice}.
+            {AUDIT_OFFER.price}. No obligation.
           </p>
         </div>
 
@@ -212,7 +212,7 @@ function Offer() {
       title="Start with a free AI Visibility Audit."
       intro={
         <p>
-          We’re taking on a small group of founding clients. For them, the audit is free.
+          While we launch, the audit is free for any business that asks.
           It shows you how the assistants see your business today, and what’s worth fixing first.
         </p>
       }
@@ -220,12 +220,9 @@ function Offer() {
       <div className="mt-14 border border-ink">
         <div className="grid gap-8 border-b border-ink p-6 sm:p-10 md:grid-cols-[auto_1fr] md:items-end md:gap-14">
           <div>
-            <p className="eyebrow text-ink-faint">Founding client price</p>
+            <p className="eyebrow text-ink-faint">Price</p>
             <p className="mt-3 font-serif text-7xl leading-none tracking-[-0.02em] sm:text-8xl">Free</p>
-            <p className="mt-3 text-ink-soft">
-              Normally <span className="line-through decoration-accent decoration-2">{AUDIT_OFFER.regularPrice}</span>
-              <span className="sr-only"> (regular price)</span>
-            </p>
+            <p className="mt-3 text-ink-soft">During launch</p>
           </div>
           <div className="md:pb-1">
             <p className="max-w-[44ch] text-lg leading-relaxed text-ink-soft">
@@ -338,7 +335,7 @@ function RequestAudit() {
           </p>
           <dl className="mt-10 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-paper/20 pt-6 text-sm">
             <dt className="eyebrow pt-0.5 text-paper-on-ink">Price</dt>
-            <dd>Free for founding clients (normally {AUDIT_OFFER.regularPrice})</dd>
+            <dd>{AUDIT_OFFER.price}</dd>
             <dt className="eyebrow pt-0.5 text-paper-on-ink">Covers</dt>
             <dd>{ASSISTANTS.join(", ")}</dd>
             <dt className="eyebrow pt-0.5 text-paper-on-ink">Based in</dt>

@@ -107,6 +107,6 @@ export const faqs = [
   },
   {
     question: "Is the audit really free?",
-    answer: `Yes, for founding clients. The ${AUDIT_OFFER.name} is normally ${AUDIT_OFFER.regularPrice}. There’s no obligation afterwards. If ongoing help makes sense, ${BRAND_NAME} will tell you what a monthly plan would cost once we know what needs doing.`,
+    answer: `Yes. The ${AUDIT_OFFER.name} is free during launch, for any business that asks. There’s no obligation afterwards. If ongoing help makes sense, ${BRAND_NAME} will tell you what a monthly plan would cost once we know what needs doing.`,
   },
 ] as const;

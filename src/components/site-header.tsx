@@ -38,7 +38,7 @@ export function SiteHeader() {
       <div className="eyebrow hidden justify-between border-b border-rule py-2.5 text-[0.6875rem] text-ink-faint sm:flex">
         <span>Answer engine optimization</span>
         <span>Evidence over tricks</span>
-        <span>Now taking founding clients</span>
+        <span>Free audits during launch</span>
       </div>
     </header>
   );
