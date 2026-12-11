@@ -29,7 +29,7 @@ export const SITE_URL =
 
 export const AUDIT_OFFER = {
   name: "AI Visibility Audit",
-  price: "Free during launch",
+  price: "Free for our first 10 clients",
 } as const;
 
 export const ASSISTANTS = [

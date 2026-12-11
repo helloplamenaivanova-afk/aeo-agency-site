@@ -80,7 +80,7 @@ export default function OpengraphImage() {
         >
           <div style={{ color: ogColours.inkFaint }}>Evidence-based. No tricks.</div>
           <div style={{ display: "flex" }}>
-            Free {AUDIT_OFFER.name} during launch&nbsp;
+            Free {AUDIT_OFFER.name} for our first 10 clients&nbsp;
             <span style={{ color: ogColours.accent }}>→</span>
           </div>
         </div>

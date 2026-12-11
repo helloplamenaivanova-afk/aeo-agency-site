@@ -212,7 +212,7 @@ function Offer() {
       title="Start with a free AI Visibility Audit."
       intro={
         <p>
-          While we launch, the audit is free for any business that asks.
+          The audit is free for our first 10 clients.
           It shows you how the assistants see your business today, and what’s worth fixing first.
         </p>
       }
@@ -222,7 +222,7 @@ function Offer() {
           <div>
             <p className="eyebrow text-ink-faint">Price</p>
             <p className="mt-3 font-serif text-7xl leading-none tracking-[-0.02em] sm:text-8xl">Free</p>
-            <p className="mt-3 text-ink-soft">During launch</p>
+            <p className="mt-3 text-ink-soft">For our first 10 clients</p>
           </div>
           <div className="md:pb-1">
             <p className="max-w-[44ch] text-lg leading-relaxed text-ink-soft">

@@ -1,4 +1,4 @@
-import { ASSISTANTS, AUDIT_OFFER, BRAND_NAME } from "@/config/site";
+import { ASSISTANTS, BRAND_NAME } from "@/config/site";
 
 export const exampleQuestions = [
   "Who’s a reliable furnace repair company in northwest Calgary?",
@@ -107,6 +107,6 @@ export const faqs = [
   },
   {
     question: "Is the audit really free?",
-    answer: `Yes. The ${AUDIT_OFFER.name} is free during launch, for any business that asks. There’s no obligation afterwards. If ongoing help makes sense, ${BRAND_NAME} will tell you what a monthly plan would cost once we know what needs doing.`,
+    answer: `Yes, for our first 10 clients. There’s no obligation afterwards. If ongoing help makes sense, ${BRAND_NAME} will tell you what a monthly plan would cost once we know what needs doing.`,
   },
 ] as const;
