@@ -1,6 +1,7 @@
 -- Audit requests submitted from the landing page form.
--- Inserts happen server-side with the service role key, which bypasses RLS.
--- RLS is enabled with no policies, so the anon and authenticated roles can't read or write.
+-- The Next.js server action inserts with the publishable key, i.e. as the `anon` role.
+-- RLS lets anon insert consented rows only. Anon has no select, so inserts must use
+-- the default minimal return (no `.select()` / `return=representation`).
 
 create table if not exists public.audit_requests (
   id uuid primary key default gen_random_uuid(),
@@ -24,5 +25,13 @@ create index if not exists audit_requests_created_at_idx on public.audit_request
 
 alter table public.audit_requests enable row level security;
 
--- Defence in depth: no direct table access for client-facing roles, even if a policy is added by mistake later.
+-- Start from no access for client-facing roles, then grant anon insert only.
 revoke all on table public.audit_requests from anon, authenticated;
+grant insert on table public.audit_requests to anon;
+
+drop policy if exists "anon can insert consented audit requests" on public.audit_requests;
+create policy "anon can insert consented audit requests"
+  on public.audit_requests
+  for insert
+  to anon
+  with check (consent = true and length(email) <= 320 and length(website_url) <= 2048);

@@ -45,12 +45,12 @@ Change the value there and redeploy; nothing else needs editing. Page copy lives
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `SUPABASE_URL` | Yes, for the form to save | Your project URL, e.g. `https://abcd1234.supabase.co` (Supabase dashboard → Project Settings → API) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes, for the form to save | The **service role** secret key. Server-only. Never prefix it with `NEXT_PUBLIC_`. |
+| `SUPABASE_PUBLISHABLE_KEY` | Yes, for the form to save | The project's **publishable** key (`sb_publishable_…`, Project Settings → API Keys). Read only on the server. Don't prefix it with `NEXT_PUBLIC_`. |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL for metadata, sitemap and absolute OG image URLs. On Vercel it falls back to the production domain (`VERCEL_PROJECT_PRODUCTION_URL`) automatically. |
 
 In Vercel: **Project → Settings → Environment Variables**, add both Supabase variables for Production (and Preview if you want previews to save submissions), then redeploy.
 
-The service role key is only read in `src/lib/supabase-admin.ts`, which imports `server-only`, so the build fails if it's ever pulled into client code. The browser never talks to Supabase directly.
+The key is only read in `src/lib/supabase-server.ts`, which imports `server-only`, so the build fails if it's ever pulled into client code. The browser never talks to Supabase directly. No service role key is needed: the publishable key acts as the `anon` role, and RLS limits that role to inserting consented rows (see below).
 
 ## Database: running the migration
 
@@ -68,7 +68,14 @@ The table definition is in `supabase/migrations/20261211000000_audit_requests.sq
 | `source` | `text`, default `'landing'` |
 | `user_agent` | `text` |
 
-Row Level Security is **enabled with no policies**, and table privileges are revoked from `anon` and `authenticated`. Only the service role (used by the server action) can insert, and nobody can read via the public API. View submissions in the Supabase dashboard's Table Editor.
+Access control:
+
+- Row Level Security is **enabled**.
+- All privileges are revoked from `anon` and `authenticated`, then `anon` is granted **insert only**.
+- One policy, `anon can insert consented audit requests`, allows anon inserts only when `consent = true`, `length(email) <= 320` and `length(website_url) <= 2048`.
+- Nobody can read rows through the public API. Because anon has no select, the server action inserts with the default minimal return (no `.select()`).
+
+View submissions in the Supabase dashboard's Table Editor.
 
 **Option A, the dashboard (simplest):** open your project → SQL Editor → New query, paste the contents of the migration file, and run it.
 

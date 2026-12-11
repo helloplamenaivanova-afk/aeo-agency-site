@@ -12,7 +12,7 @@ import {
   type AuditFormState,
   type AuditFormValues,
 } from "@/lib/audit-request";
-import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseServerClient } from "@/lib/supabase-server";
 
 function readText(formData: FormData, name: string): string {
   const value = formData.get(name);
@@ -61,10 +61,10 @@ export async function submitAuditRequest(_previous: AuditFormState, formData: Fo
     return fail("Please fix the highlighted fields and send the form again.", fieldErrors);
   }
 
-  const supabase = getSupabaseAdmin();
+  const supabase = getSupabaseServerClient();
   if (!supabase) {
     console.error(
-      "[audit-request] SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is not set, so the submission was not saved.",
+      "[audit-request] SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY is not set, so the submission was not saved.",
     );
     return fail(
       `Sorry, we couldn’t send your request just now. Please try again later, or email us at ${CONTACT_EMAIL}.`,
@@ -73,6 +73,7 @@ export async function submitAuditRequest(_previous: AuditFormState, formData: Fo
 
   const userAgent = (await headers()).get("user-agent")?.slice(0, 512) ?? null;
 
+  // No .select(): the anon role has insert-only access, so asking for the row back would fail RLS.
   const { error } = await supabase.from("audit_requests").insert({
     email: email.value,
     website_url: website.value,
