@@ -34,7 +34,7 @@ The site builds and runs without any env vars. If the Supabase variables are mis
 | `BRAND_NAME` | Header, footer, page title, meta/OG/Twitter tags, OG image, favicon monogram (first letter), JSON-LD, form consent text |
 | `TAGLINE` | Footer, OG/Twitter description, OG image alt text |
 | `DESCRIPTION` | Meta description, JSON-LD |
-| `CONTACT_EMAIL` | **Placeholder (`hello@example.com`). Replace before launch.** Used in the CASL sender line, error messages, footer and JSON-LD |
+| `CONTACT_EMAIL` | Contact inbox (`helloplamenaivanova@gmail.com`). Used in the CASL sender line, error messages, footer and JSON-LD, so keep it a monitored address |
 | `LOCATION` | "Calgary, Alberta" everywhere |
 | `AUDIT_OFFER` | Audit name and regular price (CAD $497) |
 

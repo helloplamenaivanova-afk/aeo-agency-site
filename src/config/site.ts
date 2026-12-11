@@ -6,9 +6,8 @@ export const TAGLINE = "Honest answer engine optimization for Calgary businesses
 
 export const DESCRIPTION = `${BRAND_NAME} helps Calgary and Canadian businesses get found and recommended when customers ask AI assistants like ChatGPT, Perplexity, Gemini and Google AI Overviews. Evidence-based work, no tricks.`;
 
-// Placeholder: replace with a real, monitored inbox before launch.
-// It appears in the CASL sender-identification line under the form.
-export const CONTACT_EMAIL = "hello@example.com";
+// Appears in the CASL sender-identification line under the form, so it must be a monitored inbox.
+export const CONTACT_EMAIL = "helloplamenaivanova@gmail.com";
 
 export const LOCATION = {
   city: "Calgary",
